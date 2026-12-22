@@ -216,6 +216,7 @@ h2{font-size:clamp(30px,4vw,42px)}
 /* ---------- menu: whole page blurs while gliding to a section; header stays sharp ---------- */
 .jump-veil{position:fixed;inset:0;z-index:15;pointer-events:none;opacity:0;background:rgba(18,19,26,var(--jump-tint,0));-webkit-backdrop-filter:blur(var(--jump-blur,0px));backdrop-filter:blur(var(--jump-blur,0px))}
 .jump-veil.is-on{opacity:1}
+.jump-target{position:relative;z-index:16}
 
 /* ---------- live announcement bar (only while live) ---------- */
 .livebar{display:block;overflow:hidden;background:var(--accent);color:var(--on-accent);font-size:15px;line-height:38px;white-space:nowrap;direction:ltr}

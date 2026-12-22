@@ -1,7 +1,7 @@
 /**
  * Menu "blur jump" (change 1): the page glides to a homepage section behind a
- * full-screen blur veil. The blur rises, peaks half-way and clears on arrival,
- * so the target section ends up sharp. The header stays sharp above the veil.
+ * full-screen blur veil. The blur rises, peaks half-way and clears on arrival.
+ * The target section stays sharp the whole way (it sits above the veil), as does the header.
  * Visitors who prefer reduced motion get an instant jump with no blur.
  */
 const MAX_BLUR = 14; // px at the middle of the trip
@@ -10,6 +10,7 @@ const MAX_TINT = 0.18; // slight darkening at the middle of the trip
 let veil: HTMLDivElement | null = null;
 let raf = 0;
 let running = false;
+let lifted: HTMLElement | null = null; // the section kept sharp above the veil
 
 const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
@@ -36,6 +37,8 @@ function stop() {
   cancelAnimationFrame(raf);
   getVeil().classList.remove('is-on');
   setVeil(0);
+  lifted?.classList.remove('jump-target');
+  lifted = null;
   document.documentElement.style.scrollBehavior = '';
   ['wheel', 'touchstart', 'keydown'].forEach((ev) => window.removeEventListener(ev, stop));
 }
@@ -59,6 +62,8 @@ export function goToSection(id: string) {
   const duration = Math.min(1100, Math.max(550, dist * 0.22));
   let t0: number | null = null;
   running = true;
+  lifted = target;
+  target.classList.add('jump-target');
   document.documentElement.style.scrollBehavior = 'auto'; // we drive the scroll ourselves
   getVeil().classList.add('is-on');
   // Scrolling or tapping during the trip cancels it.

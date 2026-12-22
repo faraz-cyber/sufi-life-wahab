@@ -31,7 +31,7 @@
 - The "Watch live" button on the homepage also shows that it is live right now (e.g. pulsing red dot / "LIVE").
 - When nothing is live: no pop-up, button stays normal.
 - DECIDED: no pop-up. An announcement bar ABOVE the header with scrolling (marquee) text, e.g. "LIVE NOW · Watch the live sohbat ·", looping continuously; only shown while live.
-- How it checks if YouTube is live (needs a small server script on Hostinger with a YouTube API key, kept off the website code). Needs the SufiLive YouTube channel ID.
+- How it checks if YouTube is live (needs a small server script on Hostinger with a YouTube API key, kept off the website code). SufiLive YouTube channel ID: UC6_L-INyWa1S6A7oTeVFOiA (goes in src/config.ts). YouTube API key: user creates it; goes ONLY in the Hostinger server script, never in website code or GitHub.
 
 ## Keep as is
 - Shaykh images in "Learn from the Shaykhs" are good.

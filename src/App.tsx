@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { clearIn } from './lib/sections';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import Home from './pages/Home';
@@ -19,12 +20,7 @@ function ScrollToTop() {
   useEffect(() => {
     if (hash) return; // the homepage slides to the section itself
     window.scrollTo(0, 0);
-    // New page: same soft blur-in as the section slide (change 1)
-    const main = document.getElementById('main');
-    if (!main || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    main.classList.remove('page-in');
-    void main.offsetWidth;
-    main.classList.add('page-in');
+    clearIn(); // new page: starts blurred, clears (same veil as the section glide)
   }, [pathname, hash]);
   return null;
 }

@@ -1,0 +1,145 @@
+{
+  "nav": {
+    "main": "Main",
+    "videos": "Videos",
+    "latestTalks": "Latest talks",
+    "previousVideos": "Previous videos",
+    "previousVideosHint": "Mawlana Shaykh Nazim Q.S. and Mawlana Shaykh Hisham Kabbani Q.S.",
+    "allVideos": "All videos",
+    "allVideosHint": "Search and browse every talk",
+    "teachers": "Teachers",
+    "events": "Events",
+    "books": "Books",
+    "blog": "Blog",
+    "about": "About",
+    "contact": "Contact",
+    "donate": "Donate",
+    "live": "Live",
+    "privacy": "Privacy",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "home": "Sufi.Life home",
+    "language": "Language"
+  },
+  "home": {
+    "title": "The Naqshbandi Sufi Way",
+    "intro": "Welcome to <wm></wm>, your digital sanctuary for spiritual awakening and inner peace in a busy world. We invite you to explore the timeless wisdom of the Naqshbandi Sufi way, a living tradition of guidance and purification, recognised as one of the most distinguished Tariqas in the world.",
+    "watchVideos": "Watch videos",
+    "browseBooks": "Browse books",
+    "watchLive": "Watch live",
+    "heroAlt": "Shaykh Nour Kabbani and Mawlana Shaykh Hisham Kabbani Q.S. together",
+    "showMoreTalks": "Show more talks",
+    "showFewerTalks": "Show fewer talks",
+    "watchNow": "Watch now",
+    "eventsTitle": "Upcoming events",
+    "eventsSub": "Gatherings, tours and mawlids with Shaykh Nour Kabbani. Tap a poster to see it full size.",
+    "archive": "From the archive",
+    "previousSub": "Talks by Mawlana Shaykh Nazim Q.S. and Mawlana Shaykh Hisham Kabbani Q.S.",
+    "seeAllPrevious": "See all previous videos →",
+    "teachersTitle": "Learn from the Shaykhs",
+    "booksTitle": "The Shaykh’s books",
+    "booksNote": "Free to view and read online.",
+    "aboutTitle": "About Sufi.Life",
+    "about1": "This website serves as a comprehensive resource for those interested in the teachings, practices, and principles of this distinguished spiritual lineage. We aim to provide authentic guidance, insights, and community for individuals striving to cultivate a life of greater meaning, connection, and divine love.",
+    "about2": "Whether you are a long-time student or just beginning your journey of self-discovery, Sufi.Life offers a welcoming space to explore the path of inner purification, deepen your understanding, and connect with a global circle of fellow travellers. Begin your journey to the heart and find your way to inner peace today."
+  },
+  "common": {
+    "all": "All",
+    "play": "Play {{title}}",
+    "previous": "Previous",
+    "next": "Next",
+    "close": "Close",
+    "loading": "Loading…",
+    "loadError": "Videos could not be loaded. Please refresh the page.",
+    "free": "Free",
+    "readOnline": "Read online",
+    "getInTouch": "Get in touch",
+    "emailUs": "Email us at",
+    "noVideosForShaykh": "No videos tagged for this Shaykh yet.",
+    "filterByShaykh": "Filter by Shaykh",
+    "viewPoster": "View poster: {{title}}",
+    "posterOf": "Poster: {{title}}",
+    "coverOf": "Cover of {{title}}",
+    "previousVideosLink": "Previous videos →",
+    "latestTalksLink": "Latest talks →",
+    "allTalksLink": "All talks →",
+    "backTo": "← Back to {{page}}",
+    "comingSoon": "Coming soon"
+  },
+  "videos": {
+    "title": "Videos",
+    "sub": "Every talk in one place. Search by words in the title, or browse by Shaykh, topic, series and year.",
+    "search": "Search videos",
+    "searchPlaceholder": "Search talks, places, topics…",
+    "shaykh": "Shaykh",
+    "anyShaykh": "All Shaykhs",
+    "topic": "Topic",
+    "anyTopic": "All topics",
+    "series": "Series",
+    "anySeries": "All series",
+    "year": "Year",
+    "anyYear": "All years",
+    "sort": "Sort",
+    "newest": "Newest first",
+    "oldest": "Oldest first",
+    "count_one": "{{count}} video",
+    "count_other": "{{count}} videos",
+    "loadMore": "Load more",
+    "none": "No videos match. Try fewer words or clear a filter.",
+    "clear": "Clear filters",
+    "related": "More talks",
+    "sample": "This is sample content. The real video will play here once the video list is imported.",
+    "watchOnYoutube": "Also on YouTube"
+  },
+  "teachers": {
+    "title": "Teachers",
+    "sub": "The Shaykhs of the Naqshbandi Sufi way whose talks are shared on Sufi.Life.",
+    "talksBy": "Talks by {{name}}"
+  },
+  "events": {
+    "title": "Events",
+    "sub": "Gatherings, tours and mawlids. Tap a poster to see it full size."
+  },
+  "books": {
+    "title": "Books",
+    "sub": "The Shaykh’s books, free to read online for everyone.",
+    "readerSoon": "The online reader for this book is being prepared. Please check back soon."
+  },
+  "blog": {
+    "title": "Blog",
+    "sub": "Reflections, event reports and notes from the talks.",
+    "readMore": "Read more →",
+    "none": "No posts yet."
+  },
+  "live": {
+    "title": "Live",
+    "sub": "When SufiLive is broadcasting on YouTube, the stream plays here.",
+    "notSet": "The live stream will appear here. Until then, you can watch on the SufiLive YouTube channel.",
+    "openYoutube": "Open SufiLive on YouTube",
+    "offline": "If nothing is playing, there is no live broadcast right now. Recent streams are added to the video library."
+  },
+  "about": {
+    "title": "About"
+  },
+  "contact": {
+    "title": "Contact",
+    "sub": "We would love to hear from you. Email us and we will reply as soon as we can."
+  },
+  "donate": {
+    "title": "Donations",
+    "sub": "Your support keeps these talks and books free for everyone.",
+    "soon": "Online donations are coming soon. In the meantime, please contact us to find out how you can help."
+  },
+  "privacy": {
+    "title": "Privacy",
+    "body": "This page will contain the privacy policy."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "sub": "The page you are looking for does not exist or has moved.",
+    "home": "Go to the homepage"
+  },
+  "footer": {
+    "rights": "© {{year}} Sufi.Life"
+  }
+}

@@ -1,0 +1,8 @@
+[
+  { "id": "sample-1", "title": "Sample talk: the station of the heart", "date": "2026-12-12", "shaykh": "shaykh-nour", "thumb": "/images/videos/sample-1.jpg", "sample": true },
+  { "id": "sample-5", "title": "Sample talk: patience in difficult times", "date": "2026-11-28", "shaykh": "shaykh-nour", "thumb": "/images/videos/sample-2.jpg", "sample": true },
+  { "id": "sample-6", "title": "Sample talk: the meaning of dhikr", "date": "2026-11-14", "shaykh": "shaykh-nour", "thumb": "/images/videos/sample-3.jpg", "sample": true },
+  { "id": "sample-2", "title": "Mawlana Shaykh Nazim attending Jumaa in Lefke", "date": "2013-12-03", "shaykh": "shaykh-nazim", "thumb": "/images/videos/sample-2.jpg", "sample": true },
+  { "id": "sample-3", "title": "London: Mawlana Shaykh Hisham", "date": "2013-06-30", "shaykh": "shaykh-hisham", "thumb": "/images/videos/sample-3.jpg", "sample": true },
+  { "id": "sample-4", "title": "Sufilive live stream", "date": "2016-11-11", "shaykh": "shaykh-hisham", "thumb": "/images/videos/sample-4.jpg", "sample": true }
+]

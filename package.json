@@ -1,0 +1,28 @@
+{
+  "name": "sufi-life",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "videos:import": "node scripts/build-videos-json.mjs"
+  },
+  "dependencies": {
+    "@fontsource/outfit": "^5.3.1",
+    "i18next": "^27.2.16",
+    "i18next-browser-languagedetector": "^8.3.2",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-i18next": "^18.0.4",
+    "react-router-dom": "^6.30.6"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.33",
+    "@types/react-dom": "^18.3.7",
+    "@vitejs/plugin-react": "^4.7.0",
+    "typescript": "^5.9.3",
+    "vite": "^5.4.21"
+  }
+}

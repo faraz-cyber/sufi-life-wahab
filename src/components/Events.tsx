@@ -2,13 +2,14 @@ import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { SiteEvent } from '../content/events';
 import Rail from './Rail';
+import { asset } from '../lib/asset';
 
 function EventCard({ event, onOpen }: { event: SiteEvent; onOpen: () => void }) {
   const { t } = useTranslation();
   return (
     <article className="ev">
       <button type="button" className="poster" aria-label={t('common.viewPoster', { title: event.title })} onClick={onOpen}>
-        <img src={event.image} alt="" loading="lazy" />
+        <img src={asset(event.image)} alt="" loading="lazy" />
       </button>
       <p className="when">{event.when}</p>
       <h3>{event.title}</h3>
@@ -45,7 +46,7 @@ export default function EventList({ events, rail = true }: { events: SiteEvent[]
         onClick={(e) => e.target === dialog.current && dialog.current?.close()}
         onClose={() => setOpen(null)}
       >
-        {open && <img src={open.image} alt={t('common.posterOf', { title: open.title })} />}
+        {open && <img src={asset(open.image)} alt={t('common.posterOf', { title: open.title })} />}
         <button type="button" className="lb-close" onClick={() => dialog.current?.close()}>{t('common.close')}</button>
       </dialog>
     </>

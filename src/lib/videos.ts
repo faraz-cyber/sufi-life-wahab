@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { SITE } from '../config';
 import { SHAYKHS } from '../content/shaykhs';
+import { asset } from './asset';
 
 export type Video = {
   /** Bunny video ID (GUID). */
@@ -22,7 +23,7 @@ export type Video = {
 let cache: Promise<Video[]> | null = null;
 
 export function loadVideos(): Promise<Video[]> {
-  cache ??= fetch('/data/videos.json')
+  cache ??= fetch(asset('/data/videos.json'))
     .then((r) => {
       if (!r.ok) throw new Error(`videos.json: ${r.status}`);
       return r.json() as Promise<Video[]>;
@@ -64,7 +65,7 @@ export function guessShaykh(title: string): string | undefined {
 }
 
 export const thumbUrl = (v: Video) =>
-  v.thumb ?? `https://${SITE.bunny.cdnHost}/${v.id}/thumbnail.jpg`;
+  (v.thumb ? asset(v.thumb) : null) ?? `https://${SITE.bunny.cdnHost}/${v.id}/thumbnail.jpg`;
 
 export const embedUrl = (v: Video) =>
   `https://iframe.mediadelivery.net/embed/${SITE.bunny.libraryId}/${v.id}?autoplay=false&preload=true&responsive=true`;

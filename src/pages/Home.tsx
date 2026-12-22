@@ -14,6 +14,7 @@ import { SHAYKHS } from '../content/shaykhs';
 import { EVENTS } from '../content/events';
 import { BOOKS } from '../content/books';
 import { SITE } from '../config';
+import { asset } from '../lib/asset';
 
 const LATEST_COUNT = 7; // 1 featured + 6 behind "Show more talks"
 const PREVIOUS_COUNT = 6;
@@ -46,7 +47,7 @@ export default function Home() {
             <Link className="btn live" to="/live"><span className="dot" aria-hidden="true" />{t('home.watchLive')}</Link>
           </div>
         </div>
-        <figure><img src="/images/hero.jpg" alt={t('home.heroAlt')} /></figure>
+        <figure><img src={asset('/images/hero.jpg')} alt={t('home.heroAlt')} /></figure>
       </section>
 
       <section id="videos" className="band alt">

@@ -6,6 +6,7 @@ import VideoCard from '../components/VideoCard';
 import { SHAYKHS, shaykhBySlug } from '../content/shaykhs';
 import { useVideos } from '../lib/videos';
 import NotFound from './NotFound';
+import { asset } from '../lib/asset';
 
 export function Teachers() {
   const { t } = useTranslation();
@@ -33,7 +34,7 @@ export function TeacherPage() {
       </PageHead>
       <section className="wrap">
         <div className="panel teacher-hero">
-          <img src={shaykh.image} alt="" />
+          <img src={asset(shaykh.image)} alt="" />
           <div className="prose"><p>{shaykh.bio}</p></div>
         </div>
       </section>

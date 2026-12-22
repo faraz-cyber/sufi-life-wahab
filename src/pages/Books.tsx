@@ -4,6 +4,7 @@ import PageHead from '../components/PageHead';
 import BookCard from '../components/BookCard';
 import { BOOKS } from '../content/books';
 import NotFound from './NotFound';
+import { asset } from '../lib/asset';
 
 export function Books() {
   const { t } = useTranslation();
@@ -31,7 +32,7 @@ export function BookPage() {
       <section className="wrap" style={{ paddingBottom: 'clamp(48px,7vw,88px)' }}>
         <div className="panel teacher-hero">
           <div className="book" style={{ width: 180 }}>
-            <div className="cover"><img src={book.cover} alt={t('common.coverOf', { title: book.title })} /><span className="free">{t('common.free')}</span></div>
+            <div className="cover"><img src={asset(book.cover)} alt={t('common.coverOf', { title: book.title })} /><span className="free">{t('common.free')}</span></div>
           </div>
           <div className="prose">
             {book.description && <p>{book.description}</p>}

@@ -4,6 +4,7 @@ import PageHead from '../components/PageHead';
 import { POSTS } from '../content/blog';
 import { formatDate } from '../lib/videos';
 import NotFound from './NotFound';
+import { asset } from '../lib/asset';
 
 export function Blog() {
   const { t, i18n } = useTranslation();
@@ -16,7 +17,7 @@ export function Blog() {
           <div className="grid posts">
             {posts.map((p) => (
               <Link key={p.slug} className="post" to={`/blog/${p.slug}`}>
-                {p.image && <div className="thumb"><img src={p.image} alt="" loading="lazy" /></div>}
+                {p.image && <div className="thumb"><img src={asset(p.image)} alt="" loading="lazy" /></div>}
                 <p className="date">{formatDate(p.date, i18n.language)}</p>
                 <h3>{p.title}</h3>
                 <p>{p.excerpt}</p>

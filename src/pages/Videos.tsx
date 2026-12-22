@@ -24,8 +24,12 @@ export default function Videos() {
   const [shown, setShown] = useState<number>(SITE.pageSize);
   const [text, setText] = useState(q);
 
-  useEffect(() => setText(q), [q]);
-  useEffect(() => setShown(SITE.pageSize), [q, shaykh, section, topic, series, year, sort]);
+  useEffect(() => {
+    setText(q);
+  }, [q]);
+  useEffect(() => {
+    setShown(SITE.pageSize);
+  }, [q, shaykh, section, topic, series, year, sort]);
 
   // Update the address bar a moment after typing stops, so results are shareable links.
   useEffect(() => {

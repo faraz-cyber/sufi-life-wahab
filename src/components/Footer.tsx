@@ -11,12 +11,8 @@ export default function Footer() {
         <Logo accent="#D2EF42" />
         <nav aria-label="Footer">
           <Link to="/videos">{t('nav.videos')}</Link>
-          <Link to="/teachers">{t('nav.teachers')}</Link>
-          <Link to="/events">{t('nav.events')}</Link>
           <Link to="/books">{t('nav.books')}</Link>
-          <Link to="/blog">{t('nav.blog')}</Link>
           <Link to="/about">{t('nav.about')}</Link>
-          <Link to="/donate">{t('nav.donate')}</Link>
           <Link to="/privacy">{t('nav.privacy')}</Link>
           <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
         </nav>

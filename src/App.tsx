@@ -15,10 +15,17 @@ import { About, Contact, Donate, Privacy } from './pages/Simple';
 import NotFound from './pages/NotFound';
 
 function ScrollToTop() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   useEffect(() => {
+    if (hash) return; // the homepage slides to the section itself
     window.scrollTo(0, 0);
-  }, [pathname]);
+    // New page: same soft blur-in as the section slide (change 1)
+    const main = document.getElementById('main');
+    if (!main || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    main.classList.remove('page-in');
+    void main.offsetWidth;
+    main.classList.add('page-in');
+  }, [pathname, hash]);
   return null;
 }
 

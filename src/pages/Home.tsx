@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { Trans, useTranslation } from 'react-i18next';
 import VideoCard, { FeaturedVideo } from '../components/VideoCard';
 import Rail from '../components/Rail';
@@ -15,14 +15,25 @@ import { EVENTS } from '../content/events';
 import { BOOKS } from '../content/books';
 import { SITE } from '../config';
 import { asset } from '../lib/asset';
+import { goToSection } from '../lib/sections';
+import { useLive } from '../lib/live';
 
 const LATEST_COUNT = 7; // 1 featured + 6 behind "Show more talks"
-const PREVIOUS_COUNT = 6;
+const PREVIOUS_COUNT = 12;
 
 export default function Home() {
   const { t } = useTranslation();
   useTitle();
-  const { videos } = useVideos();
+  const { videos, loading } = useVideos();
+  const live = useLive();
+  const location = useLocation();
+  const handled = useRef('');
+  // Menu click (e.g. /#events): wait until the video lists have loaded, then slide there.
+  useEffect(() => {
+    if (!location.hash || loading || handled.current === location.key) return;
+    handled.current = location.key;
+    requestAnimationFrame(() => goToSection(decodeURIComponent(location.hash.slice(1))));
+  }, [location.hash, location.key, loading]);
   const latestShaykhs = SHAYKHS.filter((s) => s.section === 'latest').map((s) => s.slug);
   const previousShaykhs = SHAYKHS.filter((s) => s.section === 'previous');
   const latest = videos.filter((v) => v.shaykh && latestShaykhs.includes(v.shaykh)).slice(0, LATEST_COUNT);
@@ -44,7 +55,7 @@ export default function Home() {
           <div className="cta">
             <Link className="btn primary" to="/videos">{t('home.watchVideos')}</Link>
             <Link className="btn ghost" to="/books">{t('home.browseBooks')}</Link>
-            <Link className="btn live" to="/live"><span className="dot" aria-hidden="true" />{t('home.watchLive')}</Link>
+            <Link className={`btn live${live.live ? ' on' : ''}`} to="/live"><span className="dot" aria-hidden="true" />{live.live ? t('live.now') : t('home.watchLive')}</Link>
           </div>
         </div>
         <figure><img src={asset('/images/hero.jpg')} alt={t('home.heroAlt')} /></figure>
@@ -150,7 +161,7 @@ function BookRow() {
       <div className="wrap">
         <div className="head">
           <div><p className="kicker">{t('nav.books')}</p><h2>{t('home.booksTitle')}</h2><p className="books-note">{t('home.booksNote')}</p></div>
-          {nav.show && (
+          {(
             <div className="book-nav">
               <button type="button" aria-label={t('common.previous')} disabled={nav.atStart} onClick={() => step(-1)}><ArrowPrev /></button>
               <button type="button" aria-label={t('common.next')} disabled={nav.atEnd} onClick={() => step(1)}><ArrowNext /></button>

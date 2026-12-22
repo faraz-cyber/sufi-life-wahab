@@ -42,7 +42,9 @@ function parseCsv(text) {
   return rows;
 }
 
-const KEYWORDS = { 'shaykh-nazim': ['nazim'], 'shaykh-hisham': ['hisham'], 'shaykh-nour': ['nour'] };
+// Checked in this order: a title naming both Shaykhs (e.g. "... to Mawlana Shaykh Nazim | Mawlana Shaykh
+// Hisham Kabbani") is almost always Shaykh Hisham speaking.
+const KEYWORDS = { 'shaykh-hisham': ['hisham'], 'shaykh-nour': ['nour'], 'shaykh-nazim': ['nazim'] };
 const guessShaykh = (t) =>
   Object.entries(KEYWORDS).find(([, ks]) => ks.some((k) => t.toLowerCase().includes(k)))?.[0];
 
@@ -67,6 +69,7 @@ for (const r of rows) {
   const dm = name.match(/^(\d{4}-\d{2}-\d{2})\s*-\s*/);
   const date = dm ? dm[1] : '';
   if (dm) name = name.slice(dm[0].length).trim();
+  name = name.replace(/\s*\[sufilive-\d+\]/gi, '').replace(/\s+ق\s*$/, '').trim();
   const fresh = { id, title: name || 'Untitled', date };
   if (yt) fresh.youtubeId = yt[1];
   const shaykh = guessShaykh(name);

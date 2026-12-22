@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, NavLink, useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import Logo from './Logo';
 import LanguageSwitcher from './LanguageSwitcher';
+import LiveBar from './LiveBar';
 import { Chevron, Close, Menu } from './Icons';
 
 export default function Header() {
@@ -15,7 +16,7 @@ export default function Header() {
   useEffect(() => {
     setMenuOpen(false);
     setDdOpen(false);
-  }, [location.pathname, location.search]);
+  }, [location.key]);
 
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
@@ -35,10 +36,12 @@ export default function Header() {
     };
   }, []);
 
-  const navCls = ({ isActive }: { isActive: boolean }) => (isActive ? 'active' : undefined);
+  // Menu items slide down to the matching homepage section (from any page).
+  const sec = (id: string) => ({ pathname: '/', hash: `#${id}` });
 
   return (
     <header className="top">
+      <LiveBar />
       <div className="wrap bar">
         <Logo />
         <nav id="menu" className={`nav${menuOpen ? ' open' : ''}`} aria-label={t('nav.main')}>
@@ -47,11 +50,11 @@ export default function Header() {
               {t('nav.videos')} <Chevron />
             </button>
             <div id="dd-videos" className="dd-list" hidden={!ddOpen}>
-              <Link to="/videos?shaykh=shaykh-nour">
+              <Link to={sec('videos')}>
                 {t('nav.latestTalks')}
                 <small>Shaykh Nour Kabbani</small>
               </Link>
-              <Link to="/videos?section=previous">
+              <Link to={sec('previous')}>
                 {t('nav.previousVideos')}
                 <small>{t('nav.previousVideosHint')}</small>
               </Link>
@@ -61,16 +64,16 @@ export default function Header() {
               </Link>
             </div>
           </div>
-          <NavLink to="/teachers" className={navCls}>{t('nav.teachers')}</NavLink>
-          <NavLink to="/events" className={navCls}>{t('nav.events')}</NavLink>
-          <NavLink to="/books" className={navCls}>{t('nav.books')}</NavLink>
-          <NavLink to="/blog" className={navCls}>{t('nav.blog')}</NavLink>
-          <NavLink to="/about" className={navCls}>{t('nav.about')}</NavLink>
-          <NavLink to="/donate" className={navCls}>{t('nav.donate')}</NavLink>
-          <Link className="nav-contact" to="/contact">{t('nav.contact')}</Link>
+          <Link to={sec('teachers')}>{t('nav.teachers')}</Link>
+          <Link to={sec('events')}>{t('nav.events')}</Link>
+          <Link to={sec('books')}>{t('nav.books')}</Link>
+          <Link to="/blog">{t('nav.blog')}</Link>
+          <Link to={sec('about')}>{t('nav.about')}</Link>
+          <Link to="/donate">{t('nav.donate')}</Link>
+          <Link className="nav-contact" to={sec('contact')}>{t('nav.contact')}</Link>
         </nav>
         <LanguageSwitcher />
-        <Link className="btn contact-btn" to="/contact">{t('nav.contact')}</Link>
+        <Link className="btn contact-btn" to={sec('contact')}>{t('nav.contact')}</Link>
         <button
           type="button"
           className="menu-btn"

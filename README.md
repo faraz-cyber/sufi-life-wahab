@@ -50,3 +50,21 @@ Urdu switch the whole layout to right-to-left.
    `FTP_PASSWORD` (from Hostinger hPanel → Files → FTP Accounts).
 3. Every push to `main` builds the site and uploads it to `public_html`
    (`.github/workflows/deploy.yml`). `.htaccess` is included so page links work.
+
+## Live now bar (YouTube)
+`public/api/live.php` checks every minute whether SufiLive (channel `UC6_L-INyWa1S6A7oTeVFOiA`) is live.
+While it is, a scrolling "Live now" bar appears above the header and the Watch live button turns red.
+
+One-time setup on Hostinger (the API key must never go in this repo):
+1. hPanel → Files → File Manager. Open the folder **above** `public_html` (your home folder).
+2. Create a file named `sufi-life-config.php` containing:
+   ```php
+   <?php return ['youtube_api_key' => 'PASTE-YOUR-KEY-HERE'];
+   ```
+3. Save. Test: open `https://your-domain/api/live.php`; it shows `{"live":false}` or `{"live":true,...}`.
+
+Preview the bar without a live stream: add `?live=test` to any page address.
+
+## Menu
+Menu items (Videos, Teachers, Events, Books, About, Contact) slide down to that section of the homepage
+with a short blur-in. Each section's "See all" button opens the full page.

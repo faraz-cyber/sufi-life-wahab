@@ -62,7 +62,6 @@ h2{font-size:clamp(30px,4vw,42px)}
 @media(max-width:560px){.hero .cta{gap:8px}.hero .cta .btn{flex:1 1 0;min-height:48px;padding:0 8px;font-size:14px}.btn.live{gap:7px}.btn.live .dot{width:8px;height:8px}}
 @media(max-width:350px){.hero .cta .btn{font-size:12.5px;padding:0 6px}}
 .btn.live{gap:10px;background:#14141F;color:#fff}
-:root[data-theme=dark] .btn.live{background:#F3F2EE;color:#14141F}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#FF3B30;box-shadow:0 0 0 0 rgba(255,59,48,.6);animation:pulse 1.6s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 8px rgba(255,59,48,0)}100%{box-shadow:0 0 0 0 rgba(255,59,48,0)}}
 .wm{font-weight:600;letter-spacing:-.03em;color:var(--ink);white-space:nowrap}.wm i{font-style:normal;color:var(--accent-ink)}
@@ -101,15 +100,12 @@ h2{font-size:clamp(30px,4vw,42px)}
 .feat .btn{margin-top:18px}
 .band .feat h3{font-size:clamp(24px,3vw,32px)}
 @media(max-width:760px){.feat{grid-template-columns:minmax(0,1fr)}}
-.rail-nav{display:none;justify-content:flex-end;gap:8px;margin-top:14px}
+.rail-nav{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
 .rail-nav button,.book-nav button{width:44px;height:44px;border:0;border-radius:50%;background:var(--soft);color:var(--ink);display:grid;place-items:center;cursor:pointer}
 :root[dir=rtl] .rail-nav svg,:root[dir=rtl] .book-nav svg,:root[dir=rtl] .arrow{transform:scaleX(-1)}
 @media(max-width:700px){
-.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1 * var(--gutter));padding-inline:var(--gutter);scroll-padding-inline:var(--gutter);scrollbar-width:none}
-.rail::-webkit-scrollbar{display:none}
-.rail .vid{flex:0 0 84%;scroll-snap-align:start}
-.rail .ev{flex:0 0 74%;scroll-snap-align:start}
-.rail-nav{display:flex}
+.rail .vid{flex-basis:84%}
+.rail .ev{flex-basis:74%}
 .vid h3{font-size:17px}
 }
 
@@ -206,3 +202,37 @@ h2{font-size:clamp(30px,4vw,42px)}
 .live-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
 .state{padding:40px 0;color:var(--muted)}
 
+
+/* ---------- sliders on every screen size (events, archive videos) ---------- */
+.grid.rail{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;margin-inline:calc(-1 * var(--gutter));padding-inline:var(--gutter);scroll-padding-inline:var(--gutter);scrollbar-width:none}
+.grid.rail::-webkit-scrollbar{display:none}
+.rail>*{flex:0 0 auto;scroll-snap-align:start}
+.rail .vid{flex-basis:calc((100% - 48px) / 3.2)}
+.rail .ev{flex-basis:calc((100% - 72px) / 3.6)}
+@media(max-width:900px){.rail .vid{flex-basis:46%}.rail .ev{flex-basis:40%}}
+@media(max-width:700px){.grid.rail{gap:14px}.rail .vid{flex-basis:84%}.rail .ev{flex-basis:74%}}
+.book-nav button:disabled{opacity:.4;cursor:default}
+
+/* ---------- menu: slide to section with a soft blur-in ---------- */
+.band,.hero,#contact{transition:filter .6s ease,opacity .6s ease}
+.arriving{filter:blur(8px);opacity:.45;transition:none}
+.arrived{filter:none;opacity:1}
+.page-in{animation:page-in .55s ease both}
+@keyframes page-in{from{filter:blur(8px);opacity:.3}to{filter:none;opacity:1}}
+
+/* ---------- live announcement bar (only while live) ---------- */
+.livebar{display:block;overflow:hidden;background:var(--accent);color:var(--on-accent);font-size:15px;line-height:38px;white-space:nowrap;direction:ltr}
+.lb-track{display:inline-flex;width:max-content;animation:marquee 28s linear infinite}
+.livebar:hover .lb-track,.livebar:focus-visible .lb-track{animation-play-state:paused}
+.lb-group{display:inline-flex}
+.lb-item{display:inline-flex;align-items:center;gap:10px;padding-inline-end:56px}
+.lb-item b{font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.lb-cta{font-weight:600;text-decoration:underline;text-underline-offset:3px}
+@keyframes marquee{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.lb-track{animation:none}}
+.btn.live.on{background:#E0261F}
+.btn.live.on .dot{background:#fff;box-shadow:0 0 0 0 rgba(255,255,255,.7);animation:pulse-w 1.6s infinite}
+@keyframes pulse-w{70%{box-shadow:0 0 0 8px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+
+/* ---------- book page: normal book cover, not a round photo ---------- */
+.teacher-hero .cover img{width:100%;height:100%;border-radius:0;object-fit:cover}

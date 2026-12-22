@@ -2,8 +2,8 @@
   "nav": {
     "main": "Main",
     "videos": "Videos",
-    "latestTalks": "Latest talks",
-    "previousVideos": "Previous videos",
+    "latestTalks": "Latest Sohbats",
+    "previousVideos": "Sohbat Archive",
     "previousVideosHint": "Mawlana Shaykh Nazim Q.S. and Mawlana Shaykh Hisham Kabbani Q.S.",
     "allVideos": "All videos",
     "allVideosHint": "Search and browse every talk",
@@ -28,14 +28,14 @@
     "browseBooks": "Browse books",
     "watchLive": "Watch live",
     "heroAlt": "Shaykh Nour Kabbani and Mawlana Shaykh Hisham Kabbani Q.S. together",
-    "showMoreTalks": "Show more talks",
-    "showFewerTalks": "Show fewer talks",
+    "showMoreTalks": "Show more Sohbats",
+    "showFewerTalks": "Show fewer Sohbats",
     "watchNow": "Watch now",
     "eventsTitle": "Upcoming events",
     "eventsSub": "Gatherings, tours and mawlids with Shaykh Nour Kabbani. Tap a poster to see it full size.",
     "archive": "From the archive",
     "previousSub": "Talks by Mawlana Shaykh Nazim Q.S. and Mawlana Shaykh Hisham Kabbani Q.S.",
-    "seeAllPrevious": "See all previous videos →",
+    "seeAllPrevious": "See all Sohbats →",
     "teachersTitle": "Learn from the Shaykhs",
     "booksTitle": "The Shaykh’s books",
     "booksNote": "Free to view and read online.",
@@ -60,8 +60,8 @@
     "viewPoster": "View poster: {{title}}",
     "posterOf": "Poster: {{title}}",
     "coverOf": "Cover of {{title}}",
-    "previousVideosLink": "Previous videos →",
-    "latestTalksLink": "Latest talks →",
+    "previousVideosLink": "Sohbat Archive →",
+    "latestTalksLink": "Latest Sohbats →",
     "allTalksLink": "All talks →",
     "backTo": "← Back to {{page}}",
     "comingSoon": "Coming soon"
@@ -116,7 +116,9 @@
     "sub": "When SufiLive is broadcasting on YouTube, the stream plays here.",
     "notSet": "The live stream will appear here. Until then, you can watch on the SufiLive YouTube channel.",
     "openYoutube": "Open SufiLive on YouTube",
-    "offline": "If nothing is playing, there is no live broadcast right now. Recent streams are added to the video library."
+    "offline": "If nothing is playing, there is no live broadcast right now. Recent streams are added to the video library.",
+    "now": "Live now",
+    "watchNow": "Watch now"
   },
   "about": {
     "title": "About"

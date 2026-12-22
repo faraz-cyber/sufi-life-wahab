@@ -61,7 +61,10 @@ export function useVideos() {
 
 export function guessShaykh(title: string): string | undefined {
   const t = title.toLowerCase();
-  return SHAYKHS.find((s) => s.keywords.some((k) => t.includes(k)))?.slug;
+  // Same order as scripts/build-videos-json.mjs: Hisham, then Nour, then Nazim.
+  const order = ['shaykh-hisham', 'shaykh-nour', 'shaykh-nazim'];
+  const sorted = [...SHAYKHS].sort((a, b) => order.indexOf(a.slug) - order.indexOf(b.slug));
+  return sorted.find((s) => s.keywords.some((k) => t.includes(k)))?.slug;
 }
 
 export const thumbUrl = (v: Video) =>

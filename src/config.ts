@@ -12,12 +12,11 @@ export const SITE = {
   },
 
   /**
-   * YouTube live. Put the SufiLive channel ID here (starts with "UC", found in
-   * YouTube Studio → Settings → Channel → Advanced settings). Until it is set,
-   * the Live page links to the channel instead of embedding the stream.
+   * YouTube live: the public SufiLive channel ID. Whether it is live right now
+   * is checked by public/api/live.php on Hostinger (the API key lives there, not here).
    */
   youtube: {
-    channelId: '',
+    channelId: 'UC6_L-INyWa1S6A7oTeVFOiA',
     channelUrl: 'https://www.youtube.com/@sufilive',
   },
 

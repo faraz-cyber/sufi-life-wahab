@@ -1,4 +1,6 @@
-# Change list (planning only, not built yet)
+# Change list
+
+Status: changes 1 to 7 BUILT (live bar needs the YouTube API key on Hostinger, see README).
 
 ## 1. Smooth scroll + blur reveal from the menu
 - Clicking Teachers / Videos / Events (etc.) in the menu smoothly **slides down** to that section on the homepage, instead of jumping or opening a new page.

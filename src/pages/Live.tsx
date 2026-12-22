@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import PageHead from '../components/PageHead';
 import { SITE } from '../config';
+import { useLive } from '../lib/live';
 
 /**
  * Plays the SufiLive YouTube live stream. YouTube's "live_stream" embed shows
@@ -9,6 +10,10 @@ import { SITE } from '../config';
 export default function Live() {
   const { t } = useTranslation();
   const { channelId, channelUrl } = SITE.youtube;
+  const live = useLive();
+  const src = live.videoId
+    ? `https://www.youtube.com/embed/${encodeURIComponent(live.videoId)}?autoplay=1`
+    : `https://www.youtube.com/embed/live_stream?channel=${encodeURIComponent(channelId)}`;
   return (
     <>
       <PageHead title={t('live.title')} sub={t('live.sub')} />
@@ -17,7 +22,7 @@ export default function Live() {
           <>
             <div className="player">
               <iframe
-                src={`https://www.youtube.com/embed/live_stream?channel=${encodeURIComponent(channelId)}`}
+                src={src}
                 title="SufiLive"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowFullScreen

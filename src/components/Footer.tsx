@@ -8,7 +8,7 @@ export default function Footer() {
   return (
     <footer className="foot">
       <div className="wrap">
-        <Logo accent="#8B7FFF" />
+        <Logo accent="#D2EF42" />
         <nav aria-label="Footer">
           <Link to="/videos">{t('nav.videos')}</Link>
           <Link to="/teachers">{t('nav.teachers')}</Link>
